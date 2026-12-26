@@ -1,0 +1,18 @@
+class KthLargest {
+public:
+    int k;
+    priority_queue<int,vector<int>,greater<int>> minheap;  
+    KthLargest(int k, vector<int>& nums) : k(k) {
+          for (auto &num : nums){
+            add(num);
+          }
+    }
+    
+    int add(int val) {
+       minheap.push(val);
+       if (minheap.size() > k){
+            minheap.pop();
+       }
+       return minheap.top();
+    }
+};
